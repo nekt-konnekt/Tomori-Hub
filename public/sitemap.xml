@@ -45,6 +45,30 @@
 
   <!-- Project & Case Study Routes -->
   <url>
+    <loc>https://tomori.build/work/billbuddy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tomori.build/work/introdex</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tomori.build/work/opsloop</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tomori.build/work/stoqi</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tomori.build/work/danfo-rush</loc>
     <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>

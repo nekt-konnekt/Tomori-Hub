@@ -10,6 +10,10 @@ import { PUCaptainDemo } from './views/PUCaptainDemo';
 type Route = '/' | '/work' | '/lab' | '/ideas' | '/thinking' | '/about';
 
 const accentFor: Record<string, string> = {
+  billbuddy: 'yellow',
+  introdex: 'turquoise',
+  opsloop: 'blue',
+  stoqi: 'green',
   'pu-captain': 'green',
   ibere: 'yellow',
   agba: 'turquoise',

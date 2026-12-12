@@ -130,9 +130,9 @@ function App() {
           </div>
           <div className="capability-list">
             <article><span>01</span><div><h3>Product thinking</h3><p>Problem framing, user needs, opportunity assessment, product direction and prioritisation.</p></div></article>
-            <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div><b>↗</b></article>
-            <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div><b>↗</b></article>
-            <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div><b>↗</b></article>
+            <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div></article>
+            <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div></article>
+            <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div></article>
           </div>
         </section>
 

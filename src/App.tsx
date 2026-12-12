@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github, Mail, MessageCircle, MoveUpRight } from 'lucide-react';
+import { Github, Mail, MessageCircle } from 'lucide-react';
 import { SEOHead } from './components/SEOHead';
 
 const whatsapp = 'https://wa.me/2349024545849';
@@ -47,7 +47,7 @@ function SiteHeader() {
         <a href="#work">WORK</a>
         <a href="#about">ABOUT</a>
       </nav>
-      <a className="header-contact" href="#contact">LET'S TALK <ArrowUpRight size={15} /></a>
+      <a className="header-contact" href="#contact">LET'S TALK</a>
     </header>
   );
 }
@@ -68,8 +68,8 @@ function ProjectCard({ project, index }: { project: typeof projects[number]; ind
         <h3>{project.name}</h3>
         <p>{project.description}</p>
         <div className="project-actions">
-          {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">LIVE APP <ArrowUpRight size={14} /></a> : <span className="project-no-live">NO PUBLIC DEMO</span>}
-          {project.repoPublic ? <a href={project.repoUrl} target="_blank" rel="noreferrer">GITHUB <Github size={14} /></a> : <span className="project-private-label">SOURCE PRIVATE</span>}
+          {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">OPEN LIVE APP</a> : <span className="project-no-live">NO PUBLIC DEMO</span>}
+          {project.repoPublic ? <a href={project.repoUrl} target="_blank" rel="noreferrer">VIEW SOURCE <Github size={14} /></a> : <span className="project-private-label">SOURCE PRIVATE</span>}
         </div>
       </div>
     </article>
@@ -106,7 +106,7 @@ function App() {
           <h1>I turn messy<br /><em>problems</em> into<br />useful systems<span className="period">.</span></h1>
           <div className="hero-bottom">
             <p className="hero-intro">I work at the intersection of product thinking, design and software development — making complex ideas clearer, and turning them into things people can actually use.</p>
-            <a className="round-link" href="#perspective" aria-label="Explore this page"><MoveUpRight size={25} /></a>
+            <a className="round-link" href="#perspective">EXPLORE THE THINKING</a>
           </div>
           <div className="hero-index">01 / A LITTLE ABOUT HOW I THINK</div>
         </section>
@@ -129,10 +129,10 @@ function App() {
             <p>Not just how something looks or how it is built, but whether it solves the right problem and makes sense in the real world.</p>
           </div>
           <div className="capability-list">
-            <article><span>01</span><div><h3>Product thinking</h3><p>Problem framing, user needs, opportunity assessment, product direction and prioritisation.</p></div><b>↗</b></article>
-            <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div><b>↗</b></article>
-            <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div><b>↗</b></article>
-            <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div><b>↗</b></article>
+            <article><span>01</span><div><h3>Product thinking</h3><p>Problem framing, user needs, opportunity assessment, product direction and prioritisation.</p></div></article>
+            <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div></article>
+            <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div></article>
+            <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div></article>
           </div>
         </section>
 
@@ -185,8 +185,8 @@ function App() {
             <h2>Let's make<br /><em>something useful.</em></h2>
             <p>For product conversations, collaborations, consulting or interesting problems worth exploring.</p>
             <div className="contact-actions">
-              <a className="primary-link" href="mailto:tomoriolakunle@gmail.com">SEND AN EMAIL <ArrowUpRight size={17} /></a>
-              <a href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={17} /></a>
+              <a className="primary-link" href="mailto:tomoriolakunle@gmail.com">SEND AN EMAIL</a>
+              <a href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP</a>
             </div>
           </div>
         </section>
@@ -200,7 +200,7 @@ function App() {
           <a href="mailto:tomoriolakunle@gmail.com" aria-label="Email"><Mail size={18} /></a>
           <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={18} /></a>
         </div>
-        <a className="back-top" href="#top">BACK TO TOP ↑</a>
+        <a className="back-top" href="#top">BACK TO TOP</a>
       </footer>
     </>
   );

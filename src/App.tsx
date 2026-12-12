@@ -3,6 +3,39 @@ import { ArrowUpRight, Github, Mail, MessageCircle, MoveUpRight } from 'lucide-r
 import { SEOHead } from './components/SEOHead';
 
 const whatsapp = 'https://wa.me/2349024545849';
+type Project = {
+  name: string;
+  repo: string;
+  category: string;
+  mark: string;
+  description: string;
+  repoUrl: string;
+  repoPublic: boolean;
+  liveUrl: string;
+  tone: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+const projects: Project[] = [
+  { name: 'Ilé', repo: 'ile-android', category: 'Mobile systems', mark: 'ILÉ', description: 'An Android-first, local-first personal operating environment. A calmer home for apps, focus, schedules, tasks and everyday controls.', repoUrl: 'https://github.com/nekt-konnekt/ile-android', repoPublic: false, liveUrl: '', tone: 'lime' },
+  { name: 'Auditor', repo: 'Auditor', category: 'Developer tools', mark: 'AUDIT', description: 'Website and source-code intelligence for shipping with confidence. Inspect website security signals, repository hygiene and code risks, then turn findings into actionable reports.', repoUrl: 'https://github.com/nekt-konnekt/Auditor', repoPublic: true, liveUrl: 'https://get-auditor.vercel.app', tone: 'blue' },
+  { name: 'PRYV8', repo: 'pryv8', category: 'Marketplace', mark: 'P8', description: 'A private conversation marketplace concept connecting verified adults for paid one-to-one conversations and companionship.', repoUrl: 'https://github.com/nekt-konnekt/pryv8', repoPublic: true, liveUrl: 'https://pryv8.vercel.app', tone: 'violet' },
+  { name: 'Aurora', repo: 'Aurora-', category: 'AI productivity', mark: 'AURORA', description: 'An ambient AI voice-note workspace with a floating recorder, offline transcription, persona profiles, a live transcript editor and cloud sync.', repoUrl: 'https://github.com/nekt-konnekt/Aurora-', repoPublic: true, liveUrl: 'https://aurora-alpha-steel.vercel.app', tone: 'peach' },
+  { name: 'Stackwisely', repo: 'tech-stack-explorer', category: 'Developer tools', mark: 'STACK', description: 'Technology-stack intelligence for building and mapping your architecture, declaring relationships and reviewing evidence without confusing reachability with production health.', repoUrl: 'https://github.com/nekt-konnekt/tech-stack-explorer', repoPublic: false, liveUrl: 'https://stack-wisely.vercel.app', tone: 'blue' },
+  { name: 'Ada', repo: 'ada', category: 'Professional workflow', mark: 'ADA', description: 'A real-time note-to-document workspace for doctors and lawyers. Write naturally and let Ada structure the information into a professional document you can review and edit.', repoUrl: 'https://github.com/nekt-konnekt/ada', repoPublic: true, liveUrl: 'https://ada-lovat.vercel.app', tone: 'rose' },
+  { name: 'Akani', repo: 'akani-design-lab', category: 'Design intelligence', mark: 'AKANI', description: 'An AI design-intelligence system that studies why great work succeeds and transfers those principles into a different product context.', repoUrl: 'https://github.com/nekt-konnekt/akani-design-lab', repoPublic: true, liveUrl: 'https://akani-design-lab.vercel.app', tone: 'orange' },
+  { name: 'PU Captain', repo: 'PU-Captain', category: 'Civic technology', mark: 'PU', description: 'An offline-first field app for polling-unit teams to log voter status, report incidents and send emergency alerts, then sync with a live coordination dashboard when connectivity returns.', repoUrl: 'https://github.com/nekt-konnekt/PU-Captain', repoPublic: true, liveUrl: '', image: 'https://raw.githubusercontent.com/nekt-konnekt/PU-Captain/main/PU-Captain/icons/icon-512.png', imageAlt: 'PU Captain app icon', tone: 'green' },
+  { name: 'FieldOS', repo: 'FieldOS', category: 'Field operations', mark: 'FIELD', description: 'An offline-first field-operations platform for task assignment, field execution, synchronization and command-centre visibility. Built around the realities of teams working on the ground.', repoUrl: 'https://github.com/nekt-konnekt/FieldOS', repoPublic: true, liveUrl: 'https://fieldos-topaz.vercel.app', tone: 'green' },
+  { name: 'Danfo Rush: Gidi Drift', repo: 'Danfo-Rush-Gidi-Drift', category: 'Game', mark: 'DANFO', description: 'An endless Lagos danfo-driving runner. Dodge traffic, drift past Keke Napeps, upgrade your bus and take on the streets of Lagos.', repoUrl: 'https://github.com/nekt-konnekt/Danfo-Rush-Gidi-Drift', repoPublic: false, liveUrl: 'https://danfo-rush.vercel.app', image: 'https://danfo-rush.vercel.app/icon-512.png', imageAlt: 'Danfo Rush app icon', tone: 'yellow' },
+  { name: "Landlord's House", repo: 'Landlord-s-House', category: 'Game', mark: '₦100M', description: 'A humorous Nigerian property-management simulator. Inherit a compound, handle demanding tenants, survive NEPA and broken pumps, collect rent and build a real-estate empire.', repoUrl: 'https://github.com/nekt-konnekt/Landlord-s-House', repoPublic: false, liveUrl: 'https://landlords-house.vercel.app', image: 'https://landlords-house.vercel.app/icon.svg', imageAlt: "Landlord's House app icon", tone: 'orange' },
+  { name: 'Who Knows Naija?', repo: 'Who-knows-naija', category: 'Game', mark: 'NAIJA', description: 'A fast Nigerian trivia game spanning music, food, geography, slang, history and pop culture.', repoUrl: 'https://github.com/nekt-konnekt/Who-knows-naija', repoPublic: false, liveUrl: 'https://who-knows-naija.vercel.app', image: 'https://who-knows-naija.vercel.app/icon.svg', imageAlt: 'Who Knows Naija app icon', tone: 'green' },
+  { name: 'SAYNAIJA', repo: 'SayNaija', category: 'Civic technology', mark: 'SAY', description: 'A public suggestion box for Nigerians to share what should exist, change or improve in the country. People can publish ideas anonymously or by name, then vote, comment and share.', repoUrl: 'https://github.com/nekt-konnekt/SayNaija', repoPublic: false, liveUrl: 'https://saynaija.vercel.app', image: 'https://saynaija.vercel.app/og-image.jpg', imageAlt: 'SAYNAIJA Open Graph artwork', tone: 'blue' },
+  { name: 'Agba', repo: 'agba-brain', category: 'AI business systems', mark: 'AGBA', description: 'An AI operating brain for businesses. It receives reports, maintains governed company memory, detects important changes and briefs leadership on risks, anomalies and priorities.', repoUrl: 'https://github.com/nekt-konnekt/agba-brain', repoPublic: true, liveUrl: 'https://agba.work', image: 'https://raw.githubusercontent.com/nekt-konnekt/agba-brain/main/web/agba-logo.svg', imageAlt: 'Agba logo', tone: 'violet' },
+  { name: 'Spacia', repo: 'Spacia', category: 'AI visualization', mark: 'SPACIA', description: 'An AI-powered visualization engine to help people see furniture, real-estate staging and construction materials in context before they buy, build or sell.', repoUrl: 'https://github.com/nekt-konnekt/Spacia', repoPublic: false, liveUrl: 'https://spacia-beta.vercel.app', image: 'https://spacia-beta.vercel.app/og-image.jpg', imageAlt: 'Spacia Open Graph artwork', tone: 'peach' },
+  { name: 'Oju', repo: 'Oju', category: 'Construction intelligence', mark: 'OJU', description: 'Construction intelligence by Agba: an AI employee for construction businesses that reads project information, understands the work and surfaces what needs attention.', repoUrl: 'https://github.com/nekt-konnekt/Oju', repoPublic: true, liveUrl: 'https://oju-agba.vercel.app', tone: 'orange' },
+  { name: 'PNIGL', repo: 'PNIGL', category: 'Trust infrastructure', mark: 'PNI', description: 'A phone-number identity graph: an opt-in business identity, verification and trust network designed for Nigerian phone numbers.', repoUrl: 'https://github.com/nekt-konnekt/PNIGL', repoPublic: false, liveUrl: '', tone: 'blue' }
+];
 
 function SiteHeader() {
   return (
@@ -11,7 +44,7 @@ function SiteHeader() {
       <nav aria-label="Main navigation">
         <a href="#perspective">PERSPECTIVE</a>
         <a href="#capabilities">CAPABILITIES</a>
-        <a href="#approach">APPROACH</a>
+        <a href="#work">WORK</a>
         <a href="#about">ABOUT</a>
       </nav>
       <a className="header-contact" href="#contact">LET'S TALK <ArrowUpRight size={15} /></a>
@@ -21,6 +54,26 @@ function SiteHeader() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <div className="section-label"><span />{children}</div>;
+}
+
+function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
+  return (
+    <article className="project-card">
+      <div className={`project-visual tone-${project.tone}`}>
+        {project.image ? <img src={project.image} alt={project.imageAlt || project.name} loading="lazy" /> : <div className="project-mark"><span>{project.category}</span><strong>{project.mark}</strong><small>{project.name}</small></div>}
+        <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <div className="project-card-body">
+        <div className="project-meta"><span>{project.category}</span><span>{project.repoPublic ? 'PUBLIC REPO' : 'PRIVATE REPO'}</span></div>
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <div className="project-actions">
+          {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">LIVE APP <ArrowUpRight size={14} /></a> : <span className="project-no-live">NO PUBLIC DEMO</span>}
+          {project.repoPublic ? <a href={project.repoUrl} target="_blank" rel="noreferrer">GITHUB <Github size={14} /></a> : <span className="project-private-label">SOURCE PRIVATE</span>}
+        </div>
+      </div>
+    </article>
+  );
 }
 
 function App() {
@@ -80,6 +133,22 @@ function App() {
             <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div><b>↗</b></article>
             <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div><b>↗</b></article>
             <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div><b>↗</b></article>
+          </div>
+        </section>
+
+        <section className="work-section" id="work">
+          <div className="wrap">
+            <div className="work-intro">
+              <SectionLabel>SELECTED WORK & EXPERIMENTS</SectionLabel>
+              <div className="work-heading">
+                <h2>Ideas made<br /><em>tangible.</em></h2>
+                <p>A growing body of work across AI, business systems, developer tools, civic technology, field operations and play. Each project starts with a question worth exploring.</p>
+              </div>
+              <div className="work-count"><span>17 PROJECTS</span><span>BUILT / IN PROGRESS / EXPERIMENTS</span></div>
+            </div>
+            <div className="project-grid">
+              {projects.map((project, index) => <ProjectCard key={project.repo} project={project} index={index} />)}
+            </div>
           </div>
         </section>
 

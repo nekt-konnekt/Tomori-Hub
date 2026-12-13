@@ -1,5 +1,5 @@
-import React from 'react';
-import { Github, Mail, MessageCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Github, Lock, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import { SEOHead } from './components/SEOHead';
 
 const whatsapp = 'https://wa.me/2349024545849';
@@ -37,46 +37,158 @@ const projects: Project[] = [
   { name: 'PNIGL', repo: 'PNIGL', category: 'Trust infrastructure', mark: 'PNI', description: 'A phone-number identity graph: an opt-in business identity, verification and trust network designed for Nigerian phone numbers.', repoUrl: 'https://github.com/nekt-konnekt/PNIGL', repoPublic: false, liveUrl: '', tone: 'blue' }
 ];
 
+const EMAIL = 'tomoriolakunle@gmail.com';
+const GITHUB = 'https://github.com/nekt-konnekt';
+const X_URL = 'https://x.com/tomori_olakunle';
+
+const NAV: [string, string][] = [
+  ['#perspective', 'Perspective'],
+  ['#capabilities', 'Capabilities'],
+  ['#work', 'Work'],
+  ['#about', 'About'],
+];
+
+const STACK = ['TypeScript', 'React', 'Python', 'Tailwind CSS', 'Vite', 'Vercel', 'GitHub', 'Claude', 'Cursor'];
+
+/** Adds a one-time reveal animation as elements scroll into view. Content stays visible if JS or IntersectionObserver is unavailable. */
+function useReveal() {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('js');
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    return () => { io.disconnect(); root.classList.remove('js'); };
+  }, []);
+}
+
+function useLagosClock() {
+  const fmt = () => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Lagos' }).format(new Date());
+  const [time, setTime] = useState(fmt);
+  useEffect(() => {
+    const id = window.setInterval(() => setTime(fmt()), 20000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
+
 function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const time = useLagosClock();
   return (
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="Tomori home">T<span>.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#perspective">PERSPECTIVE</a>
-        <a href="#capabilities">CAPABILITIES</a>
-        <a href="#work">WORK</a>
-        <a href="#about">ABOUT</a>
-      </nav>
-      <a className="header-contact" href="#contact">LET'S TALK</a>
+      <div className="header-inner">
+        <a className="brand" href="#top" aria-label="Tomori Olakunle — top">
+          <span className="brand-glyph" aria-hidden="true">T</span>
+          <span className="brand-name">tomori<span className="brand-dot">.</span>olakunle</span>
+        </a>
+        <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
+        <nav className={open ? 'open' : ''} aria-label="Main navigation">
+          {NAV.map(([href, label], i) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>
+          ))}
+          <a className="header-contact" href="#contact" onClick={() => setOpen(false)}>Let's talk</a>
+        </nav>
+        <div className="header-clock" aria-label={`Lagos local time ${time}`}><i className="pulse" />LAGOS {time} WAT</div>
+      </div>
     </header>
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="section-label"><span />{children}</div>;
+function SectionLabel({ children, index }: { children: React.ReactNode; index?: string }) {
+  return <div className="section-label">{index && <b>{index}</b>}<span>{children}</span></div>;
 }
 
-function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
+function Terminal({ projectCount }: { projectCount: number }) {
   return (
-    <article className="project-card">
-      <div className={`project-visual tone-${project.tone}`}>
-        {project.image ? <img src={project.image} alt={project.imageAlt || project.name} loading="lazy" /> : <div className="project-mark"><span>{project.category}</span><strong>{project.mark}</strong><small>{project.name}</small></div>}
+    <div className="terminal" aria-hidden="true">
+      <div className="terminal-bar"><i /><i /><i /><span>tomori@lagos — profile</span></div>
+      <pre className="terminal-body">
+        <span className="t-line" style={{ ['--d' as string]: '0.2s' }}><span className="t-prompt">~ $</span> whoami</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '0.6s' }}>Tomori Olakunle</span>
+        <span className="t-line" style={{ ['--d' as string]: '1.0s' }}><span className="t-prompt">~ $</span> cat profile.json</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '1.4s' }}>{'{'}</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '1.55s' }}>{'  '}<span className="t-key">"role"</span>: <span className="t-str">"Product thinker &amp; developer"</span>,</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '1.7s' }}>{'  '}<span className="t-key">"base"</span>: <span className="t-str">"Lagos, Nigeria"</span>,</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '1.85s' }}>{'  '}<span className="t-key">"focus"</span>: [<span className="t-str">"product"</span>, <span className="t-str">"design"</span>,</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '2.0s' }}>{'            '}<span className="t-str">"software"</span>, <span className="t-str">"systems"</span>],</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '2.15s' }}>{'  '}<span className="t-key">"projects"</span>: <span className="t-num">{projectCount}</span>,</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '2.3s' }}>{'  '}<span className="t-key">"stack"</span>: [<span className="t-str">"TypeScript"</span>, <span className="t-str">"React"</span>, <span className="t-str">"Python"</span>]</span>
+        <span className="t-line t-out" style={{ ['--d' as string]: '2.45s' }}>{'}'}</span>
+        <span className="t-line" style={{ ['--d' as string]: '2.9s' }}><span className="t-prompt">~ $</span> <span className="cursor" /></span>
+      </pre>
+    </div>
+  );
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const wide = project.imageAlt?.includes('Open Graph');
+  const [imageFailed, setImageFailed] = useState(false);
+  return (
+    <article className={`project-card tone-${project.tone} reveal`}>
+      <div className="project-visual">
+        {project.image && !imageFailed ? (
+          <img className={wide ? 'img-cover' : 'img-icon'} src={project.image} alt={project.imageAlt || project.name} loading="lazy" onError={() => setImageFailed(true)} />
+        ) : (
+          <div className="project-mark"><strong>{project.mark}</strong></div>
+        )}
         <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
       </div>
       <div className="project-card-body">
-        <div className="project-meta"><span>{project.category}</span><span>{project.repoPublic ? 'PUBLIC REPO' : 'PRIVATE REPO'}</span></div>
+        <div className="project-meta">
+          <span className="project-cat"><i />{project.category}</span>
+          <span className="project-repo" title={project.repoPublic ? 'Public repository' : 'Private repository'}>
+            {project.repoPublic ? <Github size={12} /> : <Lock size={12} />}{project.repoPublic ? 'public' : 'private'}
+          </span>
+        </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
         <div className="project-actions">
-          {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">OPEN LIVE APP</a> : <span className="project-no-live">NO PUBLIC DEMO</span>}
-          {project.repoPublic ? <a href={project.repoUrl} target="_blank" rel="noreferrer">VIEW SOURCE <Github size={14} /></a> : <span className="project-private-label">SOURCE PRIVATE</span>}
+          {project.liveUrl
+            ? <a className="act-live" href={project.liveUrl} target="_blank" rel="noreferrer">Open live app <ArrowUpRight size={14} /></a>
+            : <span className="act-off">No public demo</span>}
+          {project.repoPublic
+            ? <a className="act-src" href={project.repoUrl} target="_blank" rel="noreferrer">Source <Github size={13} /></a>
+            : <span className="act-off">Source private</span>}
         </div>
       </div>
     </article>
   );
 }
 
+type Filter = 'all' | 'live' | 'open';
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      className="copy-email"
+      onClick={async () => {
+        try { await navigator.clipboard.writeText(EMAIL); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { window.location.href = `mailto:${EMAIL}`; }
+      }}
+      aria-label="Copy email address"
+    >
+      <span>{EMAIL}</span>{copied ? <Check size={15} /> : <Copy size={15} />}
+    </button>
+  );
+}
+
 function App() {
+  useReveal();
+  const [filter, setFilter] = useState<Filter>('all');
+  const liveCount = projects.filter((p) => p.liveUrl).length;
+  const openCount = projects.filter((p) => p.repoPublic).length;
+  const shown = useMemo(
+    () => projects.filter((p) => filter === 'all' || (filter === 'live' ? p.liveUrl : p.repoPublic)),
+    [filter],
+  );
+  const filters: [Filter, string, number][] = [['all', 'All', projects.length], ['live', 'Live apps', liveCount], ['open', 'Open source', openCount]];
+
   return (
     <>
       <SEOHead
@@ -94,27 +206,40 @@ function App() {
             jobTitle: 'Product Thinker & Developer',
             url: 'https://tomori-olakunle.vercel.app/',
             homeLocation: { '@type': 'Place', name: 'Lagos, Nigeria' },
-            sameAs: ['https://github.com/nekt-konnekt', 'https://x.com/tomori_olakunle']
-          }
+            sameAs: [GITHUB, X_URL],
+          },
         }}
       />
       <div id="top" />
       <SiteHeader />
       <main>
-        <section className="hero wrap">
-          <div className="hero-kicker"><span className="availability-dot" /> PRODUCT THINKER · DEVELOPER · LAGOS, NIGERIA</div>
-          <h1>I turn messy<br /><em>problems</em> into<br />useful systems<span className="period">.</span></h1>
-          <div className="hero-bottom">
-            <p className="hero-intro">I work at the intersection of product thinking, design and software development — making complex ideas clearer, and turning them into things people can actually use.</p>
-            <a className="round-link" href="#perspective">EXPLORE THE THINKING</a>
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <div className="hero-kicker"><i className="pulse" /> Product thinker · Developer · Lagos, Nigeria</div>
+              <h1>I turn messy <em>problems</em> into useful systems<span className="period">.</span></h1>
+              <p className="hero-intro">I work at the intersection of product thinking, design and software development — making complex ideas clearer, and turning them into things people can actually use.</p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#work">View the work <ArrowRight size={16} /></a>
+                <a className="btn btn-ghost" href="#perspective">How I think</a>
+              </div>
+            </div>
+            <Terminal projectCount={projects.length} />
           </div>
-          <div className="hero-index">01 / A LITTLE ABOUT HOW I THINK</div>
+          <div className="wrap">
+            <div className="stats">
+              <div><strong>{projects.length}</strong><span>Projects</span></div>
+              <div><strong>{liveCount}</strong><span>Live apps</span></div>
+              <div><strong>{openCount}</strong><span>Open-source repos</span></div>
+              <div><strong>NG</strong><span>Built in Lagos</span></div>
+            </div>
+          </div>
         </section>
 
         <section className="statement" id="perspective">
           <div className="wrap statement-grid">
-            <SectionLabel>THE PERSPECTIVE</SectionLabel>
-            <div>
+            <SectionLabel index="01">The perspective</SectionLabel>
+            <div className="reveal">
               <h2>Good products start with a better understanding of the <span>problem.</span></h2>
               <p>I’m interested in why things work the way they do: where people get stuck, what makes a process unnecessarily difficult, and what a more useful experience could look like.</p>
               <p>That curiosity shapes how I approach product decisions, interfaces, workflows and the software behind them.</p>
@@ -123,55 +248,80 @@ function App() {
         </section>
 
         <section className="capabilities wrap" id="capabilities">
-          <SectionLabel>WHERE I WORK</SectionLabel>
-          <div className="capability-heading">
-            <h2>Thinking across<br />the whole product.</h2>
+          <SectionLabel index="02">Where I work</SectionLabel>
+          <div className="capability-heading reveal">
+            <h2>Thinking across the whole product.</h2>
             <p>Not just how something looks or how it is built, but whether it solves the right problem and makes sense in the real world.</p>
           </div>
-          <div className="capability-list">
-            <article><span>01</span><div><h3>Product thinking</h3><p>Problem framing, user needs, opportunity assessment, product direction and prioritisation.</p></div></article>
-            <article><span>02</span><div><h3>Product design</h3><p>Information architecture, user flows, interaction design and clear, practical interfaces.</p></div></article>
-            <article><span>03</span><div><h3>Software development</h3><p>Turning product requirements into working web applications, integrations and digital tools.</p></div></article>
-            <article><span>04</span><div><h3>Business systems</h3><p>Understanding operational processes and designing systems that make work easier to manage.</p></div></article>
+          <div className="capability-grid">
+            {[
+              ['01', 'Product thinking', 'Problem framing, user needs, opportunity assessment, product direction and prioritisation.'],
+              ['02', 'Product design', 'Information architecture, user flows, interaction design and clear, practical interfaces.'],
+              ['03', 'Software development', 'Turning product requirements into working web applications, integrations and digital tools.'],
+              ['04', 'Business systems', 'Understanding operational processes and designing systems that make work easier to manage.'],
+            ].map(([n, title, copy]) => (
+              <article className="capability reveal" key={n}>
+                <span className="cap-n">{n}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+          <div className="stack reveal" aria-label="Tools and technologies">
+            <span className="stack-label">Tools &amp; technologies</span>
+            <ul>{STACK.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </section>
 
         <section className="work-section" id="work">
           <div className="wrap">
-            <div className="work-intro">
-              <SectionLabel>SELECTED WORK & EXPERIMENTS</SectionLabel>
-              <div className="work-heading">
-                <h2>Ideas made<br /><em>tangible.</em></h2>
-                <p>A growing body of work across AI, business systems, developer tools, civic technology, field operations and play. Each project starts with a question worth exploring.</p>
+            <SectionLabel index="03">Selected work &amp; experiments</SectionLabel>
+            <div className="work-heading reveal">
+              <h2>Ideas made <em>tangible.</em></h2>
+              <p>A growing body of work across AI, business systems, developer tools, civic technology, field operations and play. Each project starts with a question worth exploring.</p>
+            </div>
+            <div className="work-bar">
+              <div className="filters" role="tablist" aria-label="Filter projects">
+                {filters.map(([key, label, n]) => (
+                  <button key={key} role="tab" aria-selected={filter === key} className={filter === key ? 'filter active' : 'filter'} onClick={() => setFilter(key)}>
+                    {label}<span>{n}</span>
+                  </button>
+                ))}
               </div>
-              <div className="work-count"><span>17 PROJECTS</span><span>BUILT / IN PROGRESS / EXPERIMENTS</span></div>
+              <span className="work-count">{shown.length} / {projects.length} PROJECTS</span>
             </div>
             <div className="project-grid">
-              {projects.map((project, index) => <ProjectCard key={project.repo} project={project} index={index} />)}
+              {shown.map((project) => <ProjectCard key={project.repo} project={project} index={projects.indexOf(project)} />)}
             </div>
           </div>
         </section>
 
         <section className="approach" id="approach">
-          <div className="wrap approach-grid">
-            <SectionLabel>HOW I APPROACH THE WORK</SectionLabel>
-            <div className="approach-content">
-              <h2>Clarity before complexity.</h2>
-              <div className="approach-steps">
-                <article><span>01</span><div><h3>Understand the context</h3><p>Look at the people, constraints, incentives and existing process before proposing a solution.</p></div></article>
-                <article><span>02</span><div><h3>Make the problem concrete</h3><p>Separate symptoms from causes. Define what needs to change and how we will recognise progress.</p></div></article>
-                <article><span>03</span><div><h3>Design the right response</h3><p>Choose the simplest approach that can solve the real problem without creating unnecessary friction.</p></div></article>
-                <article><span>04</span><div><h3>Build, test and improve</h3><p>Move from assumptions to something people can use. Learn from what happens and keep refining.</p></div></article>
-              </div>
-            </div>
+          <div className="wrap">
+            <SectionLabel index="04">How I approach the work</SectionLabel>
+            <h2 className="reveal">Clarity before complexity.</h2>
+            <ol className="pipeline">
+              {[
+                ['Understand the context', 'Look at the people, constraints, incentives and existing process before proposing a solution.'],
+                ['Make the problem concrete', 'Separate symptoms from causes. Define what needs to change and how we will recognise progress.'],
+                ['Design the right response', 'Choose the simplest approach that can solve the real problem without creating unnecessary friction.'],
+                ['Build, test and improve', 'Move from assumptions to something people can use. Learn from what happens and keep refining.'],
+              ].map(([title, copy], i) => (
+                <li className="step reveal" key={title} style={{ ['--i' as string]: i }}>
+                  <span className="step-node"><b>{String(i + 1).padStart(2, '0')}</b></span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         <section className="about wrap" id="about">
-          <SectionLabel>A LITTLE CONTEXT</SectionLabel>
+          <SectionLabel index="05">A little context</SectionLabel>
           <div className="about-grid">
-            <h2>Curious by nature.<br /><em>Practical by choice.</em></h2>
-            <div>
+            <h2 className="reveal">Curious by nature. <em>Practical by choice.</em></h2>
+            <div className="reveal">
               <p>I’m Tomori Olakunle, based in Lagos, Nigeria. My experience and interests span product, operations, business systems, design and software development.</p>
               <p>I enjoy working through difficult problems, learning unfamiliar domains and building the technical depth required to bring ambitious ideas to life. I’m especially interested in products shaped by the realities of African markets and the people who use them.</p>
               <p>I value clear thinking, honest evidence, thoughtful execution and useful outcomes over noise.</p>
@@ -181,26 +331,28 @@ function App() {
 
         <section className="contact" id="contact">
           <div className="wrap contact-inner">
-            <SectionLabel>HAVE A GOOD PROBLEM?</SectionLabel>
-            <h2>Let's make<br /><em>something useful.</em></h2>
+            <SectionLabel index="06">Have a good problem?</SectionLabel>
+            <h2 className="reveal">Let's make <em>something useful.</em></h2>
             <p>For product conversations, collaborations, consulting or interesting problems worth exploring.</p>
             <div className="contact-actions">
-              <a className="primary-link" href="mailto:tomoriolakunle@gmail.com">SEND AN EMAIL</a>
-              <a href={whatsapp} target="_blank" rel="noreferrer">WHATSAPP</a>
+              <a className="btn btn-primary" href={`mailto:${EMAIL}`}><Mail size={16} /> Send an email</a>
+              <a className="btn btn-ghost" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp</a>
+              <CopyEmail />
             </div>
           </div>
         </section>
       </main>
-      <footer className="footer wrap">
-        <a className="brand footer-brand" href="#top">T<span>.</span></a>
-        <p>Tomori Olakunle · Lagos, Nigeria</p>
-        <div className="social-links">
-          <a href="https://github.com/nekt-konnekt" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
-          <a href="https://x.com/tomori_olakunle" target="_blank" rel="noreferrer" aria-label="X"><span>𝕏</span></a>
-          <a href="mailto:tomoriolakunle@gmail.com" aria-label="Email"><Mail size={18} /></a>
-          <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={18} /></a>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <a className="brand" href="#top" aria-label="Back to top"><span className="brand-glyph" aria-hidden="true">T</span><span className="brand-name">tomori<span className="brand-dot">.</span>olakunle</span></a>
+          <p>Lagos, Nigeria · Built with React, Vite &amp; Tailwind · Hosted on Vercel</p>
+          <div className="social-links">
+            <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
+            <a href={X_URL} target="_blank" rel="noreferrer" aria-label="X"><span>𝕏</span></a>
+            <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail size={17} /></a>
+            <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={17} /></a>
+          </div>
         </div>
-        <a className="back-top" href="#top">BACK TO TOP</a>
       </footer>
     </>
   );

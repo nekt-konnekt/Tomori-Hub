@@ -18,6 +18,7 @@ type Project = {
 };
 
 const projects: Project[] = [
+  { name: 'BillBuddy', repo: 'billbuddy', category: 'Fintech product', mark: 'BB', description: 'Split any bill with anyone. Work out who owes what, track who has paid, and send the breakdown on WhatsApp. No sign-up to try.', repoUrl: 'https://github.com/nekt-konnekt/billbuddy', repoPublic: false, liveUrl: 'https://billbuddy.life', tone: 'green' },
   { name: 'Ilé', repo: 'ile-android', category: 'Mobile systems', mark: 'ILÉ', description: 'An Android-first, local-first personal operating environment. A calmer home for apps, focus, schedules, tasks and everyday controls.', repoUrl: 'https://github.com/nekt-konnekt/ile-android', repoPublic: false, liveUrl: '', tone: 'lime' },
   { name: 'Auditor', repo: 'Auditor', category: 'Developer tools', mark: 'AUDIT', description: 'Website and source-code intelligence for shipping with confidence. Inspect website security signals, repository hygiene and code risks, then turn findings into actionable reports.', repoUrl: 'https://github.com/nekt-konnekt/Auditor', repoPublic: true, liveUrl: 'https://get-auditor.vercel.app', tone: 'blue' },
   { name: 'PRYV8', repo: 'pryv8', category: 'Marketplace', mark: 'P8', description: 'A private conversation marketplace concept connecting verified adults for paid one-to-one conversations and companionship.', repoUrl: 'https://github.com/nekt-konnekt/pryv8', repoPublic: true, liveUrl: 'https://pryv8.vercel.app', tone: 'violet' },
